@@ -25,7 +25,10 @@ export default defineConfig({
   base: '/',
   build: {
     outDir: '../docs',
-    emptyOutDir: false,  // docs/ 하위의 react_learning_log 등 별도 관리 폴더 보존
+    // 빌드 전 docs/ 를 비워 예전 해시 파일(index-xxxx.js/css)이 쌓이지 않게 함
+    // react_learning_log 는 deploy.yml 의 빌드 다음 단계(cp -r)에서 다시 복사되므로 지워져도 됨
+    // ※ 로컬에서 npm run build 하면 docs/react_learning_log 가 지워짐 → 로컬은 npm run dev 만 사용
+    emptyOutDir: true,
   },
   css: {
     preprocessorOptions: {
