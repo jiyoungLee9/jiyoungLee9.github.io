@@ -195,7 +195,7 @@ const Works = () => {
 
 
 
-      <p className={styles.notice_msg}>* 전체 작업목록은 경력기술서를 참고해 주십시오.</p>      
+      <p className={styles.notice_msg}>* 대표 프로젝트를 중심으로 소개합니다.</p>      
 
     </section>
   )
