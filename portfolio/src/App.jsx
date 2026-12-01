@@ -5,7 +5,6 @@ import AboutMe from './pages/AboutMe/AboutMe'
 import Skills from './pages/Skills/Skills'
 import Works from './pages/Works/Works'
 import Philosophy from './pages/Philosophy/Philosophy'
-import Resume from './pages/Resume/Resume'
 import NotFound from './pages/NotFound/NotFound'
 
 // [개발 서버 전용] 공통 오류 페이지 확인용 — /__error-test 접속 시 강제로 오류 발생
@@ -24,7 +23,6 @@ function App() {
           <Route path="skills" element={<Skills />} />
           <Route path="works" element={<Works />} />
           <Route path="philosophy" element={<Philosophy />} />
-          <Route path="resume" element={<Resume />} />
           {import.meta.env.DEV && <Route path="__error-test" element={<ErrorTest />} />}
           <Route path="*" element={<NotFound />} />
         </Route>

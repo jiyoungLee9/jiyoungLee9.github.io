@@ -12,7 +12,6 @@ const PAGE_CLASS_MAP = {
   '/skills'     : 'page-skills',
   '/works'      : 'page-works',
   '/philosophy' : 'page-philosophy',
-  '/resume'     : 'page-resume',
 }
 
 const Layout = () => {

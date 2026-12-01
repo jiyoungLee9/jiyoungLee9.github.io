@@ -10,7 +10,6 @@ const NAV_ITEMS = [
   { label: 'Skills & Expertise', path: '/skills' },
   { label: 'Works',            path: '/works' },
   { label: 'Philosophy',       path: '/philosophy' },
-  { label: 'Resume & Career',  path: '/resume' },
 ]
 
 const Header = () => {
