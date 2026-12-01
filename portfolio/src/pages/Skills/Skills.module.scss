@@ -34,6 +34,7 @@
         color:$color-gray-900;
     }
     .tit_info {
+        margin-top: $spacing-2;
         font-size: $font-size-md;
         line-height: $line-height-base;
         font-weight: $font-weight-regular;
@@ -55,7 +56,7 @@
     gap:0 $spacing-4;
 
     & > * {
-        flex: 0 1 30%;
+        flex: 1 1 0;   // 4개 박스가 전체(100%)를 균등 분할
         display: flex;
         flex-direction: column;
         flex-wrap: nowrap;
@@ -63,6 +64,8 @@
         align-items: stretch;        
         border:$border-width solid $color-border;
         border-radius: $border-radius-lg;
+        word-break: keep-all;        // 박스 안 모든 글자 단어 단위 줄바꿈 (하위 요소에 상속)
+        word-wrap: break-word;       // 한 단어가 박스보다 길 때만 단어 중간 줄바꿈
     }
     & > *:nth-child(1) {        
         background-color:$color-gray-100;
@@ -72,6 +75,9 @@
     }
     & > *:nth-child(3) {        
         background-color:$color-red-500;
+    }
+    & > *:nth-child(4) {
+        background-color:$color-red-600;   // AI Workflow — 배경 단계(gray-100 → red-300 → red-500 → red-600) 이어감
     }
 
     .box_tit {
@@ -109,7 +115,7 @@
     }
 }
 
-.skills_description {    
+.skills_description {
     display: flex;
     flex-direction: column;
     width:100%;
@@ -244,10 +250,6 @@
             gap: $spacing-4 0;
             padding:0 $spacing-4 $spacing-4 $spacing-4;
             margin-top:$spacing-4;
-            & > * {
-                word-break: keep-all;
-                word-wrap: break-word;                
-            }            
             .item_tit {
                 flex:0 0 40%;
                 margin-top:0;
@@ -258,7 +260,7 @@
             }
         }
     }
-    
+
     .skills_description {
         .list {
             margin-top:0;
