@@ -10,9 +10,77 @@ const Works = () => {
 
       <div className={styles.page_main_title}>
           <p className={styles.tit_strong}>직접 참여한 프로젝트, 그 현장의 판단과 결과를 기록했습니다.</p>
-      </div>      
+      </div>
 
-      <div className={styles.work_box}>        
+      <div className={styles.work_box}>
+        <h4 className={styles.work_title}>CJ 신규 ITSM 구축</h4>
+        <dl className={styles.work_info}>
+          <dt className={styles.tit}>수행년도</dt>
+          <dd className={styles.value}>2026.10 - 2026.11</dd>
+          <dt className={styles.tit}>분류</dt>
+          <dd className={styles.value}>시스템</dd>
+          <dt className={styles.tit}>역할</dt>
+          <dd className={styles.value}>UI디자이너 및 퍼블리셔</dd>
+          <dt className={styles.tit}>기술</dt>
+          <dd className={styles.value}>
+            <span className={styles.badge_stack}>React</span>
+            <span className={styles.badge_stack}>TypeScript</span>
+            <span className={styles.badge_stack}>Tailwind CSS</span>
+            <span className={styles.badge_stack}>HTML</span>
+            <span className={styles.badge_stack}>CSS</span>
+            <span className={styles.badge_stack}>Vite</span>
+            <span className={styles.badge_stack}>GitLab</span>
+            <span className={styles.badge_stack}>반응형웹</span>
+            <span className={styles.badge_stack}>Figma</span>
+            <span className={styles.badge_stack}>Figma MCP</span>
+            <span className={styles.badge_stack}>Design Token</span>
+            <span className={styles.badge_stack}>Claude Code</span>
+          </dd>
+        </dl>
+        <h5 className={styles.work_message}>AI를 실무 전반에 녹여낸 UI 협업 구조로, 프로젝트의 속도와 결과물의 밀도를 함께 높였습니다.</h5>
+        <div className={styles.work_experience}>
+          <p>기존 시스템의 소스를 바탕으로 새 ITSM을 React 기반으로 구축하는 사업이었습니다. <br />UI 디자인과 퍼블리싱은 혼자 맡았고, 개발자와 같은 소스를 동시에 고쳐야 했기에 화면보다 먼저 서로 충돌하지 않는 작업 구조를 세우는 것이 과제였습니다. <br />앞선 프로젝트에서 다듬은 AI 활용 방식을 실무 전반에 제대로 적용해, UIUX 작업에서 AI를 어떻게 써야 하는지 구체화한 프로젝트입니다.</p>
+          <p>Figma MCP로 Claude Code와 Figma를 연결하고, AI로 기존 소스와 실행 환경을 먼저 분석했습니다. <br />그 결과를 바탕으로 디자인 토큰 → Tailwind CSS 상수 → UI 컴포넌트로 이어지는 디자인 시스템을 설계했고, layout과 컬러·스타일을 분리해 컴포넌트화 범위를 정했습니다. <br />퍼블리싱 화면은 개발 화면과 분리해 목업 데이터와 props 정의까지 갖춘 산출물로 만들었고, 개발자와 AI 코딩 도구가 같은 기준으로 UI를 다룰 수 있도록 UI 규칙서와 확인용 화면을 제공했습니다. <br />UIUX WBS는 별도로 세워 merge 일정과 작업 명세를 미리 공유했습니다.</p>
+          <p>메인이나 주요 공통 컴포넌트처럼 보통 2~3일이 걸리던 설계가 2시간 안에 끝날 만큼 작성 속도는 빨라졌습니다. 대신 검증은 더 깊어졌습니다. <br />AI의 판단을 그대로 받아들이지 않고 브라우저에서 직접 확인해, 제가 책임질 수 있는 결과물만 반영했습니다.</p>
+          <p>고객 역시 AI로 요구사항을 시각적으로 구체화해 전달했습니다. <br />요건의 맥락을 하나씩 풀던 협의 기간이 크게 줄었고, 핵심만으로도 요건과 개발 범위를 파악할 수 있었습니다.<br />고객과 작업자 모두가 AI를 능숙하게 다루면서, 프로젝트 전체의 속도와 결과물의 밀도가 함께 올라갔습니다.</p>
+        </div>
+      </div>
+
+      <div className={styles.work_box}>
+        <h4 className={styles.work_title}>수자원공사 마이워터(물정보포털) 고도화</h4>
+        <dl className={styles.work_info}>
+          <dt className={styles.tit}>수행년도</dt>
+          <dd className={styles.value}>2026.07 - 2026.10</dd>
+          <dt className={styles.tit}>분류</dt>
+          <dd className={styles.value}>공공</dd>
+          <dt className={styles.tit}>역할</dt>
+          <dd className={styles.value}>UI디자이너 및 퍼블리셔</dd>
+          <dt className={styles.tit}>기술</dt>
+          <dd className={styles.value}>
+            <span className={styles.badge_stack}>HTML</span>
+            <span className={styles.badge_stack}>CSS</span>
+            <span className={styles.badge_stack}>SCSS</span>
+            <span className={styles.badge_stack}>JavaScript</span>
+            <span className={styles.badge_stack}>반응형웹</span>
+            <span className={styles.badge_stack}>웹접근성</span>
+            <span className={styles.badge_stack}>Figma</span>
+            <span className={styles.badge_stack}>Figma MCP</span>
+            <span className={styles.badge_stack}>Design Token</span>
+            <span className={styles.badge_stack}>KRDS</span>
+            <span className={styles.badge_stack}>Claude Code</span>
+            <span className={styles.badge_stack}>ChatGPT</span>
+          </dd>
+        </dl>
+        <h5 className={styles.work_message}>AI를 어디까지 맡길지, 실무 안에서 처음 기준을 세웠습니다.</h5>
+        <div className={styles.work_experience}>
+          <p>대국민 물정보포털을 KRDS(범정부 디자인 시스템) 기준으로 고도화하는 공공사업이었습니다. <br />AI를 실무의 전 과정에 들인 첫 프로젝트로, Figma MCP로 Claude Code와 Figma를 연결해 UI 디자인과 퍼블리싱을 혼자 수행했습니다. <br />작업 방식과 AI 활용 범위를 하나씩 시험하고 다듬으며, 이후 프로젝트에서 쓸 AI 활용 방식의 기준을 세웠습니다.</p>
+          <p>KRDS 도입 범위와 준수 기준을 정하고, 디자인 토큰과 JSP화면 Tile 단위를 정의해 디자인 시스템을 설계했습니다. <br />UI 동작은 모듈화된 JS로 작성하고, 서버 응답에 따라 달라지는 동작은 목업으로 만들지 않고 개발자용 연동 가이드로 전달했습니다. <br />기획에서 놓친 설계 흐름은 데이터 구조를 근거로 UX를 설계해 먼저 역제안했습니다.</p>
+          <p>'대청댐 이야기'는 이미 서비스 중인 모바일 화면을 분석해 새 디자인 시스템을 접목하고, 반응형웹으로 확장했습니다. <br />Figma MCP와 Claude Code로 디자인과 퍼블리싱을 오가며 작업했고, ChatGPT로 저사양의 댐·보 이미지를 고해상도의 부드러운 수채화풍 일러스트로 새로 만들어 화면의 비주얼 요소로 활용했습니다.</p>
+          <p>공공사업인 만큼 웹접근성 검수도 직접 진행했습니다. </p>
+        </div>
+      </div>
+
+      <div className={styles.work_box}>
         <h4 className={styles.work_title}>현대캐피탈 Digital 시스템 UIUX 운영</h4>
         <dl className={styles.work_info}>
           <dt className={styles.tit}>수행년도</dt>
@@ -93,12 +161,12 @@ const Works = () => {
             <span className={styles.badge_stack}>Storybook</span>
             <span className={styles.badge_stack}>Figma</span>
             <span className={styles.badge_stack}>Design Token</span>
-            <span className={styles.badge_stack}>LLM 활용 학습</span>
+            <span className={styles.badge_stack}>AI 활용 학습</span>
           </dd>
         </dl>
         <h5 className={styles.work_message}>배우기로 했다면, 실제로 돌아가는 것을 만들어야 했습니다.</h5>
         <div className={styles.work_experience}>
-          <p>React를 배우고 싶다는 생각은 있었지만, 단순히 튜토리얼을 따라가는 방식은 선택하지 않았습니다. <br />LLM을 통해 나의 현재 수준과 목적에 맞는 로드맵을 먼저 설계하고, 범위와 결과물을 정의한 뒤 시작했습니다. <br />배움의 도구로 AI를 쓰는 것이 실제로 효과적인지를 직접 확인해보고 싶었습니다.</p>
+          <p>React를 배우고 싶다는 생각은 있었지만, 단순히 튜토리얼을 따라가는 방식은 선택하지 않았습니다. <br />AI를 통해 나의 현재 수준과 목적에 맞는 로드맵을 먼저 설계하고, 범위와 결과물을 정의한 뒤 시작했습니다. <br />배움의 도구로 AI를 쓰는 것이 실제로 효과적인지를 직접 확인해보고 싶었습니다.</p>
           <p>Gemini로 로드맵을 짜고, Claude를 메인으로 코드 작성과 학습을 병행했습니다. <br />스타일은 Tailwind 같은 유틸리티 라이브러리 대신 SCSS Modules로 직접 선언하며 브라우저 렌더링을 눈으로 확인하는 방식을 택했습니다. 레거시(JSP/jQuery)와 비교하며 컴포넌트의 역할과 범위, 프론트엔드 개발자와의 소통 방식을 이해하는 데 집중했고, View 역할에 충실한 Props 설계와 Storybook을 통한 명세 문서화까지 완성했습니다. <br />Design Token 연동, useState·useEffect·createPortal 등 필요한 Hook 활용, Grid 기반 페이지 예시까지 포함해 실무에서 쓸 수 있는 수준을 목표로 삼았습니다.</p>
           <p>책이나 강의가 아닌 AI와 함께 계획하고 실행하는 방식은 생각보다 효과적이었습니다. <br />막히는 지점마다 맥락을 이해한 답변을 받을 수 있었고, 레거시에서 Modern으로 전환되는 프로젝트에서 UIUX 담당자가 어떤 지점을 준비해야 하는지를 직접 체감하며 그릴 수 있었습니다.</p>
           <p>
@@ -114,7 +182,7 @@ const Works = () => {
           <dt className={styles.tit}>수행년도</dt>
           <dd className={styles.value}>2022.01 - 2022.10</dd>
           <dt className={styles.tit}>분류</dt>
-          <dd className={styles.value}>사기업</dd>
+          <dd className={styles.value}>서비스 / 시스템</dd>
           <dt className={styles.tit}>역할</dt>
           <dd className={styles.value}>UI퍼블리셔</dd>
           <dt className={styles.tit}>기술</dt>
