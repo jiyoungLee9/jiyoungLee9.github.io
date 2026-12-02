@@ -64,7 +64,33 @@
     font-weight: $font-weight-bold;
     line-height: $line-height-tight;
     color:$color-black;
-} 
+    word-break: keep-all;
+}
+.heading_point_text {
+    margin-top:1.6rem;
+    font-size:$font-size-md;
+    font-weight:$font-weight-regular;
+    color:$color-gray-500;
+    word-break: keep-all;
+}
+
+// 1024 이하 전용: 배경 아래 막대 (원래 _pages.scss .page-home 배경 아래쪽 막대와 같은 모양)
+// 배경으로 두면 화면 높이에 따라 글자와 겹쳐서, 글 아래(콘텐츠 흐름 안)에 표시한다
+$img_home_bottom : "data:image/svg+xml,%3Csvg width='721' height='100' viewBox='0 0 721 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='114' height='100' fill='%23FFF6F6'/%3E%3Crect x='128.063' width='100' height='100' fill='%23FFEDED'/%3E%3Crect x='242.125' width='84.375' height='100' fill='%23FFD0D0'/%3E%3Crect x='352.282' width='76.5625' height='100' fill='%23FE9C9E'/%3E%3Crect x='466.344' width='60.9375' height='100' fill='%23FD4649'/%3E%3Crect x='583.532' width='39.0625' height='100' fill='%23D00003'/%3E%3Crect x='698.375' width='21.875' height='100' fill='%23920002'/%3E%3C/svg%3E%0A";
+
+@mixin home_bottom_bar($size, $position-x) {
+    &::after {
+        content: "";
+        display: block;
+        width: 100%;
+        height: calc(#{$size} * 100 / 721); // 막대 비율(721:100) 유지
+        margin-top: $spacing-10;
+        background-image: url($img_home_bottom);
+        background-repeat: no-repeat;
+        background-position: $position-x center;
+        background-size: $size auto;
+    }
+}
 
 
 // 반응형 정의
@@ -92,6 +118,7 @@
     .main_home {
         margin-top:20.0rem;
         padding-left:$spacing-5;
+        @include home_bottom_bar(40.0rem, calc(100% - 4.0rem));
     }
     .heading_msg {    
         span {
@@ -110,15 +137,22 @@
     .hero_point {
         margin-top:2.4rem;
         font-size:$font-size-md;
-    }        
+        line-height: $line-height-tight;
+    }
+    .heading_point_text {
+        margin-top:0.8rem;
+        font-size:$font-size-base;
+        line-height: $line-height-tight;
+    }   
 }
 
 /* mobile */
 @media (max-width:767px) {
     .main_home {
-        margin-top:4.0rem;
+        margin-top:3.0rem;
         padding-left:$spacing-8;
         padding-right:$spacing-8;
+        @include home_bottom_bar(52.0rem, 100%);
     }
     .heading_msg {    
         span {
@@ -130,14 +164,14 @@
     }
     .heading_sub_msg {
         margin-top:$spacing-4;
-        font-size:$font-size-2xl;
+        font-size:$font-size-xl;
         word-break: keep-all;
         word-wrap: break-word;
         white-space: pre-line;
     }
     .heading_info_text {
         margin-top:$spacing-4;
-        font-size:$font-size-md;
+        font-size:$font-size-base;
         word-break: keep-all;
         word-wrap: break-word;
          white-space: pre-line;
@@ -145,9 +179,14 @@
     .hero_point {
         margin-top:2.4rem;
         font-size:$font-size-xl;
-        line-height: $line-height-base;
+        line-height: $line-height-tight;
         word-break: keep-all;
         word-wrap: break-word;
         white-space: pre-line;
-    }    
+    }
+    .heading_point_text {
+        margin-top:0.8rem;
+        font-size:$font-size-base;
+        line-height: $line-height-tight;
+    }
 }
