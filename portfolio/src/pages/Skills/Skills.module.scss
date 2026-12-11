@@ -163,7 +163,36 @@
             font-weight:$font-weight-regular;
             color:$color-gray-500;
         }
-    }    
+    }
+
+    // Skill & MD 소개 문장 (2026-12-11 추가)
+    .tit_desc {
+        margin-top:$spacing-2;
+        font-family:$font-family-base;
+        font-size:$font-size-base;
+        line-height:$line-height-base;
+        color:$color-gray-700;
+    }
+
+    // Skill & MD 원칙 강조 박스 — 흰 글자 대비 확보를 위해 red-900 배경 (2026-12-11 추가)
+    .principle {
+        margin-top:$spacing-8;
+        padding:$spacing-5 $spacing-6;
+        border-radius:$border-radius-lg;
+        background-color:$color-red-900;
+        font-family:$font-family-base;
+        font-size:$font-size-base;
+        line-height:$line-height-base;
+        color:$color-white;
+        word-break: keep-all;
+
+        strong {
+            display:block;
+            margin-top:$spacing-1;
+            font-size:$font-size-md;
+            font-weight:$font-weight-bold;
+        }
+    }
 }
 
 // 반응형 정의
@@ -273,8 +302,12 @@
                 margin-top:$spacing-4;
             }            
             .item_desc {
-                padding-left:0;                
-            }            
-        }        
+                padding-left:0;
+            }
+        }
+        .principle {
+            margin-top:$spacing-6;
+            padding:$spacing-4;
+        }
     }
 }
