@@ -60,34 +60,50 @@
         line-height: $line-height-base;
         color: $color-gray-900;
     }
-    
-    .list {
+}
+
+// Core Expertise 카드 — 번호·제목·설명 (2026-12-22 추가, 설명글 영역을 카드로 합침)
+.core_cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-4;
+    margin-top: $spacing-6;
+
+    .card {
         display: flex;
         flex-direction: column;
-        gap:$spacing-8 0;
-        margin-top:$spacing-8;
+        gap: $spacing-3 0;
+        padding: $spacing-5;
+        border: $border-width solid $color-border;
+        border-radius: $border-radius-lg;
+        word-break: keep-all;
+    }
+    // 배경 단계 — Skills 박스와 같은 순서 (gray-100 → red-300 → red-500 → red-600)
+    .card:nth-child(1) { background-color: $color-gray-100; }
+    .card:nth-child(2) { background-color: $color-red-300; }
+    .card:nth-child(3) { background-color: $color-red-500; }
+    .card:nth-child(4) { background-color: $color-red-600; }
 
-        li {
-            display:flex;
-            flex-direction:column;
-            gap:$spacing-2 0;
-        }
-
-        .item_tit {
-            font-family:$font-family-base;
-            font-size:$font-size-base;
-            font-weight:$font-weight-bold;
-            line-height:$line-height-base;
-            color:$color-primary;
-        }
-
-        .item_desc {
-            font-family:$font-family-base;
-            font-size:$font-size-base;
-            font-weight:$font-weight-regular;
-            line-height:$line-height-loose;
-            color:$color-gray-700;
-        }
+    .card_no {
+        font-family: $font-family-en;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+        line-height: 1;
+        color: $color-primary;
+    }
+    .card_tit {
+        font-family: $font-family-base;
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-base;
+        color: $color-gray-900;
+    }
+    .card_desc {
+        font-family: $font-family-base;
+        font-size: $font-size-base;
+        font-weight: $font-weight-regular;
+        line-height: $line-height-base;
+        color: $color-gray-700;
     }
 }
 
@@ -96,6 +112,13 @@
 @media (min-width:1025px) and (max-width:1439px) {     
     .main_about_me {
         padding-right:30.0rem;
+    }
+}
+
+/* tablet 이하: Core 카드 2열 */
+@media (max-width:1024px) {
+    .core_cards {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -123,18 +146,16 @@
         .tit {
             font-size: $font-size-md;
         }
-        
-        .list {
-            padding-left:0;
-            margin-top:$spacing-2;
-
-            .item_tit {
-                font-size: $font-size-md;
-            }
-
-            .item_desc {
-                font-size: $font-size-md;
-            }
-        }
     }    
+
+    .core_cards {
+        grid-template-columns: 1fr;
+        gap: $spacing-2;
+        .card {
+            padding: $spacing-4;
+        }
+        .card_desc {
+            font-size: $font-size-md;
+        }
+    }
 }

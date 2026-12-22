@@ -10,6 +10,7 @@ const PAGE_CLASS_MAP = {
   '/'           : 'page-home',
   '/about-me'   : 'page-about-me',
   '/skills'     : 'page-skills',
+  '/how-i-work' : 'page-how-i-work',
   '/works'      : 'page-works',
   '/philosophy' : 'page-philosophy',
 }

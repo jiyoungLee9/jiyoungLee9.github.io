@@ -1,0 +1,800 @@
+@charset "utf-8";
+
+// =============================================================================
+// src/pages/HowIWork/HowIWork.module.scss
+// How I Work 페이지 전용 스타일 (2026-12-22 신설)
+// - 흰 글자 배경은 대비를 위해 red-900(약 5.7:1) / red-1000 사용 (red-700은 약 3.4:1로 AA 미달)
+// =============================================================================
+
+.main_how_i_work {
+    padding-right: 42.0rem;
+}
+
+.heading {
+    display: block;
+    margin-top: 2.0rem;
+}
+
+.page_main_title {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: $spacing-6;
+
+    & > * {
+        font-family: $font-family-base;
+    }
+    .tit_strong {
+        font-size: $font-size-xl;
+        line-height: $line-height-tight;
+        font-weight: $font-weight-bold;
+        color: $color-gray-900;
+        word-break: keep-all;
+    }
+    .tit_info {
+        margin-top: $spacing-3;
+        font-size: $font-size-md;
+        line-height: $line-height-base;
+        font-weight: $font-weight-regular;
+        color: $color-gray-900;
+        word-break: keep-all;
+        strong {
+            font-weight: $font-weight-bold;
+            color: $color-primary;
+        }
+    }
+}
+
+// 섹션 공통
+.block {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: $spacing-12;
+    word-break: keep-all;
+    word-wrap: break-word;
+
+    .tit {
+        display: block;
+        padding-top: $spacing-6;
+        border-top: $border-width dashed $color-border;
+        font-family: $font-family-en;
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-base;
+        color: $color-gray-900;
+    }
+    .tit_desc {
+        margin-top: $spacing-2;
+        font-family: $font-family-base;
+        font-size: $font-size-base;
+        line-height: $line-height-base;
+        color: $color-gray-700;
+    }
+    .sub_tit {
+        margin-top: $spacing-10;
+        font-family: $font-family-en;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-base;
+        letter-spacing: 0.06em;
+        color: $color-primary;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 1. From Legacy, With AI
+// -----------------------------------------------------------------------------
+.shift {
+    display: flex;
+    flex-direction: column;
+    margin-top: $spacing-6;
+    border-top: $border-width-md solid $color-gray-900;
+
+    .shift_item {
+        display: grid;
+        grid-template-columns: 8.0rem 1fr 3.2rem 1fr;
+        align-items: center;
+        gap: 0 $spacing-4;
+        padding: $spacing-4 0;
+        border-bottom: $border-width solid $color-border;
+    }
+    .shift_key {
+        font-family: $font-family-base;
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+    }
+    .shift_before,
+    .shift_after {
+        font-family: $font-family-base;
+        font-size: $font-size-base;
+        line-height: $line-height-base;
+    }
+    .shift_before {
+        color: $color-gray-500;
+    }
+    .shift_after {
+        padding: $spacing-3 $spacing-4;
+        border-radius: $border-radius-md;
+        background-color: $color-red-500;
+        color: $color-gray-900;
+        font-weight: $font-weight-semibold;
+    }
+    .shift_label {
+        display: block;
+        margin-bottom: $spacing-1;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-bold;
+        color: $color-gray-500;
+    }
+    .shift_after .shift_label {
+        color: $color-red-900;
+    }
+    .shift_arrow {
+        font-family: $font-family-en;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        text-align: center;
+        color: $color-primary;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 2. AI Evolution — 단계가 올라갈수록 진해지는 계단
+// -----------------------------------------------------------------------------
+.levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: $spacing-2;
+    margin-top: $spacing-6;
+
+    .level {
+        display: flex;
+        flex-direction: column;
+        padding: $spacing-5;
+        border-radius: $border-radius-lg;
+        color: $color-gray-900;
+    }
+    .level:nth-child(1) { min-height: 22.0rem; background-color: $color-red-500; }
+    .level:nth-child(2) { min-height: 26.0rem; background-color: $color-red-640; }
+    .level:nth-child(3) { min-height: 30.0rem; background-color: $color-red-700; color: $color-white; }
+
+    .level_no {
+        font-family: $font-family-en;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-base;
+    }
+    .level_tit {
+        margin-top: $spacing-2;
+        font-family: $font-family-base;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-tight;
+    }
+    .level_pj {
+        margin-top: $spacing-3;
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-base;
+        span {
+            margin-left: $spacing-1;
+            font-family: $font-family-en;
+            font-weight: $font-weight-medium;
+        }
+    }
+    .level_desc {
+        margin-top: auto;
+        padding-top: $spacing-4;
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        line-height: $line-height-base;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 3. How I Work with AI — PDF 6p 4단계
+// -----------------------------------------------------------------------------
+.flow {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.45fr 1fr;
+    margin-top: $spacing-6;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+
+    .flow_item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: $spacing-5;
+        color: $color-gray-900;
+    }
+    .flow_item + .flow_item {
+        border-left: $border-width solid $color-white;
+    }
+    .flow_item:nth-child(1) { background-color: $color-red-500; }
+    .flow_item:nth-child(2) { background-color: $color-red-640; }
+    .flow_item:nth-child(3) { background-color: $color-red-700;  color: $color-white; }
+    .flow_item:nth-child(4) { background-color: $color-red-900; color: $color-white; }
+
+    .flow_step {
+        font-family: $font-family-en;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-bold;
+        letter-spacing: 0.06em;
+    }
+    .flow_tit {
+        margin-top: $spacing-3;
+        font-family: $font-family-base;
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-tight;
+        small {
+            display: block;
+            margin-top: $spacing-1;
+            font-family: $font-family-en;
+            font-size: $font-size-xs;
+            font-weight: $font-weight-semibold;
+        }
+    }
+    .flow_desc {
+        margin-top: $spacing-3;
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        line-height: $line-height-loose;
+    }
+    .flow_badge {
+        margin-top: $spacing-4;
+        padding: 0 $spacing-3;
+        border: $border-width solid currentColor;
+        border-radius: $border-radius-full;
+        font-family: $font-family-base;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-bold;
+        line-height: 2.2rem;
+    }
+}
+
+.flow_tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-2 $spacing-8;
+    margin-top: $spacing-4;
+
+    & > div {
+        display: flex;
+        gap: 0 $spacing-2;
+    }
+    dt {
+        font-family: $font-family-en;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+        color: $color-red-900;
+    }
+    dd {
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        color: $color-gray-700;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 4. Skill & MD — PDF 7p
+// -----------------------------------------------------------------------------
+.setup_md {
+    display: flex;
+    align-items: center;
+    gap: $spacing-4 $spacing-6;
+    margin-top: $spacing-6;
+    padding: $spacing-3 $spacing-5;
+    border: $border-width solid $color-red-640;
+    border-radius: $border-radius-md;
+    background-color: $color-red-300;
+
+    .setup_md_tit {
+        flex: none;
+        font-family: $font-family-en;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-bold;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: $color-red-900;
+    }
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-1 $spacing-8;
+    }
+    li {
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        line-height: $line-height-base;
+        color: $color-gray-700;
+    }
+    strong {
+        margin-right: $spacing-2;
+        font-weight: $font-weight-bold;
+        color: $color-gray-900;
+    }
+}
+
+.setup_cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-3;
+    margin-top: $spacing-3;
+
+    .setup_col {
+        border: $border-width solid $color-border;
+        border-radius: $border-radius-lg;
+        overflow: hidden;
+        background-color: $color-white;
+    }
+    .setup_col_tit {
+        padding: $spacing-2 $spacing-4;
+        border-bottom: $border-width solid $color-border;
+        font-family: $font-family-en;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-base;
+        color: $color-gray-900;
+        small {
+            margin-left: $spacing-2;
+            font-family: $font-family-base;
+            font-size: $font-size-xs;
+            font-weight: $font-weight-semibold;
+        }
+    }
+    .setup_col:nth-child(1) .setup_col_tit { background-color: $color-red-300; }
+    .setup_col:nth-child(2) .setup_col_tit { background-color: $color-red-500; }
+    .setup_col:nth-child(3) .setup_col_tit { background-color: $color-red-640; }
+    .setup_col:nth-child(4) .setup_col_tit { background-color: $color-red-700; color: $color-white; border-bottom-color: $color-red-900; }
+
+    dl {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-4 0;
+        padding: $spacing-4;
+    }
+    dt {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0 $spacing-2;
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-base;
+        color: $color-gray-700;
+        &.is_key {
+            color: $color-red-900;
+        }
+        em {
+            display: inline-block;
+            margin-left: $spacing-1;
+            padding: 0 $spacing-2;
+            border-radius: $border-radius-full;
+            background-color: $color-red-900;
+            font-size: 1.1rem;
+            font-style: normal;
+            font-weight: $font-weight-bold;
+            line-height: 1.8rem;
+            color: $color-white;
+            vertical-align: 0.1rem;
+        }
+    }
+    .setup_pj {
+        flex: none;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        color: $color-red-900;
+    }
+    dd {
+        margin-top: $spacing-1;
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        line-height: $line-height-base;
+        color: $color-gray-500;
+    }
+}
+
+// Principle 강조 박스 (Skill & MD · Design2Code 공통)
+.principle {
+    display: flex;
+    align-items: center;
+    gap: $spacing-4 $spacing-6;
+    margin-top: $spacing-4;
+    padding: $spacing-4 $spacing-6;
+    border-radius: $border-radius-md;
+    background-color: $color-red-900;
+    font-family: $font-family-base;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+    color: $color-white;
+
+    .principle_lb {
+        flex: none;
+        padding-right: $spacing-6;
+        border-right: $border-width solid rgba(255, 255, 255, 0.55);
+        font-family: $font-family-en;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    strong {
+        display: block;
+        margin-top: $spacing-1;
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 5. Design2Code
+// -----------------------------------------------------------------------------
+.d2c_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-2 $spacing-3;
+    margin-top: $spacing-4;
+
+    .d2c_tit {
+        font-family: $font-family-base;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-tight;
+        color: $color-primary;
+    }
+}
+
+.status_badge {
+    display: inline-flex;
+    padding: 0 $spacing-3;
+    border-radius: $border-radius-full;
+    background-color: $color-red-900;
+    font-family: $font-family-base;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    line-height: 2.4rem;
+    color: $color-white;
+}
+
+.d2c_lead {
+    margin-top: $spacing-3;
+    font-family: $font-family-base;
+    font-size: $font-size-md;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-base;
+    color: $color-gray-900;
+}
+
+// Pipeline — 6단계 흐름 (화살표는 장식)
+.pipe {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   // 3칸 × 2줄 (6칸은 글자가 너무 작아짐)
+    gap: $spacing-6;
+    margin-top: $spacing-3;
+
+    .pipe_item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: $spacing-4;
+        border: $border-width solid $color-red-640;
+        border-radius: $border-radius-md;
+        background-color: $color-red-300;
+        color: $color-gray-900;
+
+        &.is_key {
+            border-color: $color-red-900;
+            background-color: $color-red-900;
+            color: $color-white;
+        }
+    }
+    .pipe_item:nth-child(3n+1)::before,
+    .pipe_item:nth-child(3n+1)::after {
+        display: none;   // 줄이 바뀌는 칸은 화살표 숨김
+    }
+    .pipe_item + .pipe_item::before {
+        content: "";
+        position: absolute;
+        left: -1.8rem;
+        top: 50%;
+        width: 1.2rem;
+        height: 0.2rem;
+        background-color: $color-primary;
+    }
+    .pipe_item + .pipe_item::after {
+        content: "";
+        position: absolute;
+        left: -0.8rem;
+        top: calc(50% - 0.4rem);
+        border: 0.5rem solid transparent;
+        border-left-color: $color-primary;
+    }
+    .pipe_no {
+        font-family: $font-family-en;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-bold;
+        letter-spacing: 0.04em;
+    }
+    .pipe_tit {
+        margin-top: $spacing-1;
+        font-family: $font-family-base;
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+    }
+    .pipe_desc {
+        margin-top: $spacing-2;
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        line-height: $line-height-base;
+    }
+}
+
+// 고민한 지점과 설계한 답
+.decisions {
+    display: flex;
+    flex-direction: column;
+    margin-top: $spacing-3;
+    border-top: $border-width-md solid $color-gray-900;
+
+    .decision {
+        display: grid;
+        grid-template-columns: 26.0rem 1fr;
+        gap: $spacing-2 $spacing-6;
+        padding: $spacing-5 0;
+        border-bottom: $border-width solid $color-border;
+
+        &.is_key {
+            padding-left: $spacing-4;
+            padding-right: $spacing-4;
+            background-color: $color-red-300;
+        }
+    }
+    .decision_q {
+        font-family: $font-family-base;
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-base;
+        color: $color-gray-700;
+    }
+    .decision_no {
+        display: block;
+        font-family: $font-family-en;
+        font-size: $font-size-xs;
+        color: $color-primary;
+    }
+    .decision_a {
+        font-family: $font-family-base;
+        line-height: $line-height-base;
+        strong {
+            display: block;
+            font-size: $font-size-base;
+            font-weight: $font-weight-bold;
+            color: $color-red-900;
+        }
+        em {
+            display: inline-block;
+            margin-left: $spacing-2;
+            padding: 0 $spacing-2;
+            border-radius: $border-radius-full;
+            background-color: $color-red-900;
+            font-size: 1.1rem;
+            font-style: normal;
+            line-height: 1.8rem;
+            color: $color-white;
+            vertical-align: 0.2rem;
+        }
+        p {
+            margin-top: $spacing-1;
+            font-size: $font-size-base;
+            color: $color-gray-700;
+        }
+    }
+}
+
+// Progress — 갖춘 것 / 이어서 할 것 / 기록할 것
+.progress {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-3;
+    margin-top: $spacing-3;
+
+    .progress_col {
+        padding: $spacing-4 $spacing-5;
+        border: $border-width solid $color-border;
+        border-radius: $border-radius-lg;
+    }
+    .progress_col:nth-child(1) { background-color: $color-red-300; }
+    .progress_col:nth-child(2) { background-color: $color-white; }
+    .progress_col:nth-child(3) { background-color: $color-gray-100; }
+
+    .progress_tit {
+        font-family: $font-family-base;
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        color: $color-red-900;
+    }
+    ul {
+        margin-top: $spacing-2;
+    }
+    li {
+        position: relative;
+        padding-left: $spacing-3;
+        margin-top: $spacing-1;
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        line-height: $line-height-base;
+        color: $color-gray-700;
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.9rem;
+            width: 0.4rem;
+            height: 0.4rem;
+            border-radius: 50%;
+            background-color: $color-primary;
+        }
+    }
+    .progress_note {
+        margin-top: $spacing-3;
+        font-family: $font-family-base;
+        font-size: $font-size-xs;
+        color: $color-gray-500;
+    }
+}
+
+// =============================================================================
+// 반응형 정의
+// =============================================================================
+/* pc */
+@media (min-width:1025px) and (max-width:1439px) {
+    .main_how_i_work {
+        padding-right: 20.0rem;
+    }
+    .setup_cols {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* tablet */
+@media (min-width:768px) and (max-width:1024px) {
+    .main_how_i_work {
+        padding-right: 24.0rem;   // 배경 그래픽(폭 16rem)과 겹치지 않게
+    }
+    .flow {
+        grid-template-columns: 1fr 1fr;
+    }
+    .setup_cols {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .pipe {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .decisions .decision {
+        grid-template-columns: 18.0rem 1fr;
+    }
+    .progress {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* tablet 이하: 진화 단계·바뀐 방식 세로 배치 */
+@media (max-width:1024px) {
+    .levels {
+        grid-template-columns: 1fr;
+        .level:nth-child(n) {
+            min-height: 0;
+        }
+    }
+    .pipe {
+        .pipe_item:nth-child(even)::before,
+        .pipe_item:nth-child(even)::after {
+            display: block;  // 2칸 배치: 각 줄의 두 번째 칸만 화살표
+        }
+        .pipe_item:nth-child(odd)::before,
+        .pipe_item:nth-child(odd)::after {
+            display: none;   // 줄이 바뀌는 칸은 화살표 숨김
+        }
+    }
+}
+
+/* mobile */
+@media (max-width:767px) {
+    .main_how_i_work {
+        padding-right: 0;
+    }
+    .page_main_title {
+        margin-top: $spacing-8;
+        .tit_info {
+            margin-top: $spacing-4;
+        }
+    }
+    .block {
+        margin-top: $spacing-10;
+        .tit {
+            font-size: $font-size-md;
+        }
+        .tit_desc {
+            font-size: $font-size-md;
+        }
+    }
+
+    .shift {
+        .shift_item {
+            grid-template-columns: 1fr;
+            gap: $spacing-2 0;
+        }
+        .shift_arrow {
+            transform: rotate(90deg);
+            text-align: left;
+            width: 2.4rem;
+        }
+    }
+
+    .flow {
+        grid-template-columns: 1fr;
+        .flow_item + .flow_item {
+            border-left: 0;
+            border-top: $border-width solid $color-white;
+        }
+        .flow_desc {
+            font-size: $font-size-base;
+        }
+    }
+
+    .setup_md {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .setup_cols {
+        grid-template-columns: 1fr;
+        dd {
+            font-size: $font-size-base;
+        }
+    }
+
+    .principle {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: $spacing-4;
+        .principle_lb {
+            padding-right: 0;
+            border-right: 0;
+        }
+    }
+
+    .pipe {
+        grid-template-columns: 1fr;
+        gap: $spacing-5;
+        .pipe_item + .pipe_item::before,
+        .pipe_item + .pipe_item::after {
+            display: none;
+        }
+        .pipe_desc {
+            font-size: $font-size-sm;
+        }
+    }
+
+    .decisions .decision {
+        grid-template-columns: 1fr;
+        &.is_key {
+            padding-left: $spacing-3;
+            padding-right: $spacing-3;
+        }
+    }
+
+    .progress {
+        grid-template-columns: 1fr;
+        li {
+            font-size: $font-size-base;
+        }
+    }
+}

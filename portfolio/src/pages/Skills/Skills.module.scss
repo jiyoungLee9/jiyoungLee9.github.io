@@ -50,13 +50,13 @@
     display: flex;
     flex-direction: row;
     align-items: stretch;
-    flex-wrap: nowrap;    
+    flex-wrap: wrap;    
     width:100%;
-    margin-top:$spacing-4;
-    gap:0 $spacing-4;
+    margin-top:$spacing-6;
+    gap:$spacing-4;
 
     & > * {
-        flex: 1 1 0;   // 4개 박스가 전체(100%)를 균등 분할
+        flex: 1 1 calc(50% - $spacing-4);   // 2개 box로 구성
         display: flex;
         flex-direction: column;
         flex-wrap: nowrap;
@@ -96,17 +96,17 @@
     .box_list {
         display: flex;
         flex-direction: column;
-        padding:0 $spacing-6 $spacing-6 $spacing-6;
+        padding:0 $spacing-4 $spacing-4 $spacing-4;
 
         & > * {
             display: block;
             font-family: $font-family-base;
-            font-size: $font-size-base;            
-            line-height: $line-height-tight;
+            font-size: $font-size-sm;            
+            line-height: $line-height-base;
             color: $color-gray-500;
         }
         .item_tit {
-            margin-top:$spacing-5;
+            margin-top:$spacing-4;
             font-weight: $font-weight-bold;
         }
         .item_text {
@@ -115,100 +115,147 @@
     }
 }
 
-.skills_description {
+
+// Career Flow 타임라인 (2026-12-22 About Me에서 이동)
+// 1440 이상: 5단계 가로 배치 / 1439 이하: 단계별 세로 배치
+// .stack(Tech Stack)은 Career Flow와 같은 수준의 영역이라 제목 스타일 공유
+.career,
+.stack {
     display: flex;
     flex-direction: column;
-    width:100%;
-    margin-top: $spacing-8;
+    width: 100%;
+    margin-top: $spacing-12;
 
     .tit {
         display: block;
         padding-top: $spacing-6;
-        border-top: $border-width dashed $color-border; 
+        border-top: $border-width dashed $color-border;
         font-family: $font-family-en;
         font-size: $font-size-base;
         font-weight: $font-weight-bold;
         line-height: $line-height-base;
         color: $color-gray-900;
-        margin-top:$spacing-4;
     }
+    .career_lead {
+        margin-top: $spacing-2;
+        font-family: $font-family-base;
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-base;
+        color: $color-gray-900;
+    }
+}
 
-    .list {
+.timeline {
+    display: flex;
+    flex-direction: row;
+    gap: 0 $spacing-1;
+    margin-top: $spacing-6;
+
+    .phase {
         display: flex;
         flex-direction: column;
-        flex-wrap: nowrap;
-        gap:$spacing-8 0;
-        margin-top:$spacing-4; 
-
-        .item {
-            display:flex;
-            flex-direction:row;
-            flex-wrap: wrap;
-            gap:$spacing-2 0;
-
-            & > * {
-                font-family:$font-family-base;
-                font-size:$font-size-base;
-                line-height:$line-height-base;                
-            }
-        }
-        .item_tit {
-            flex: 0 0 30%;
-            font-weight:$font-weight-bold;
-            color:$color-primary;
-        }
-        .item_desc {
-            flex: 0 0 70%;
-            padding-left:$spacing-2;
-            font-weight:$font-weight-regular;
-            color:$color-gray-500;
-        }
-    }
-
-    // Skill & MD 소개 문장 (2026-12-11 추가)
-    .tit_desc {
-        margin-top:$spacing-2;
-        font-family:$font-family-base;
-        font-size:$font-size-base;
-        line-height:$line-height-base;
-        color:$color-gray-700;
-    }
-
-    // Skill & MD 원칙 강조 박스 — 흰 글자 대비 확보를 위해 red-900 배경 (2026-12-11 추가)
-    .principle {
-        margin-top:$spacing-8;
-        padding:$spacing-5 $spacing-6;
-        border-radius:$border-radius-lg;
-        background-color:$color-red-900;
-        font-family:$font-family-base;
-        font-size:$font-size-base;
-        line-height:$line-height-base;
-        color:$color-white;
+        flex: 1 1 0;
+        min-width: 0;
         word-break: keep-all;
+    }
 
-        strong {
-            display:block;
-            margin-top:$spacing-1;
-            font-size:$font-size-md;
-            font-weight:$font-weight-bold;
+    .phase_bar {
+        display: flex;
+        flex-direction: column;
+        min-height: 12.8rem;   // 가장 긴 단계명(Platform & System)에 맞춰 막대 높이 통일
+        padding: $spacing-3 $spacing-4;
+        color: $color-gray-900;
+    }
+    .phase:nth-child(1) .phase_bar { background-color: $color-red-300; }
+    .phase:nth-child(2) .phase_bar { background-color: $color-red-500; }
+    .phase:nth-child(3) .phase_bar { background-color: $color-red-640; }
+    .phase:nth-child(4) .phase_bar { background-color: $color-red-660; }
+    // 흰 글자 대비 확보: PDF의 red-700 대신 red-900 (약 5.7:1)
+    .phase:nth-child(5) .phase_bar { background-color: $color-red-900; color: $color-white; }
+
+    // 흐름의 시작점·끝점 모서리 (2026-12-22 사용자 요청) — 가로 배치: 왼쪽 끝 / 오른쪽 끝
+    .phase:first-child .phase_bar { border-radius: $border-radius-lg 0 0 $border-radius-lg; }
+    .phase:last-child .phase_bar  { border-radius: 0 $border-radius-lg $border-radius-lg 0; }
+
+    .phase_year {
+        font-family: $font-family-en;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-base;
+    }
+    .phase_name {
+        margin-top: $spacing-1;
+        font-family: $font-family-en;
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-tight;
+    }
+    .phase_kr {
+        margin-top: $spacing-1;
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        line-height: $line-height-base;
+    }
+
+    .phase_desc {
+        padding: $spacing-4 $spacing-1 0 $spacing-1;
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        line-height: $line-height-base;
+        color: $color-gray-700;
+    }
+    .phase_tit {
+        display: block;
+        margin-bottom: $spacing-1;
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        color: $color-gray-900;
+    }
+    .phase_stack {
+        margin-top: $spacing-2;
+        font-family: $font-family-en;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-medium;
+        color: $color-red-900;
+    }
+}
+
+// 1440 이상 가로 배치: subgrid로 5개 막대(1행)와 설명(2행) 높이를 칸마다 같게 맞춤
+// (단계명이 두 줄로 넘어가도 막대 높이가 어긋나지 않음, subgrid 미지원 브라우저는 위 flex 배치로 표시)
+@media (min-width:1440px) {
+    .timeline {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-rows: auto auto;
+        column-gap: $spacing-1;
+        .phase {
+            display: grid;
+            grid-row: span 2;
+            grid-template-rows: subgrid;
         }
     }
+}
+
+.career_note {
+    margin-top: $spacing-6;
+    font-family: $font-family-base;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+    color: $color-gray-500;
+    strong {
+        font-weight: $font-weight-bold;
+        color: $color-red-900;
+    }
+}
+
+// 하이픈에서 줄바꿈되지 않게 한 단어로 묶음 (예: CSS-in-JS)
+.nowrap {
+    white-space: nowrap;
 }
 
 // 반응형 정의
- /* pc wide */ 
-@media (min-width:1440px) {
-    .skills_description {    
-        .list {
-            .item_tit {
-                flex: 0 0 20.0rem;
-            }
-            .item_desc {
-                flex: 0 0 calc(100% - 20.0rem);
-            }
-        }    
-    }      
-}
  /* pc */ 
 @media (min-width:1025px) and (max-width:1439px) {
     .main_skills {
@@ -217,16 +264,28 @@
     .skills_box {
         gap:0 $spacing-2;
     }  
-    .skills_description {    
-        .list {
-            .item_tit {
-                flex: 0 0 20.0rem;
-            }
-            .item_desc {
-                flex: 0 0 calc(100% - 20.0rem);
-            }
-        }    
-    }      
+}
+
+/* 1439 이하: Career Flow 세로 배치 */
+@media (max-width:1439px) {
+    .timeline {
+        flex-direction: column;
+        gap: $spacing-2 0;
+        .phase {
+            flex-direction: row;
+        }
+        .phase_bar {
+            flex: 0 0 20.0rem;
+            min-height: 0;
+        }
+        // 세로 배치: 위쪽 끝 / 아래쪽 끝
+        .phase:first-child .phase_bar { border-radius: $border-radius-lg $border-radius-lg 0 0; }
+        .phase:last-child .phase_bar  { border-radius: 0 0 $border-radius-lg $border-radius-lg; }
+        .phase_desc {
+            flex: 1 1 auto;
+            padding: $spacing-3 0 $spacing-3 $spacing-4;
+        }
+    }
 }
 
 /* tablet */
@@ -290,24 +349,27 @@
         }
     }
 
-    .skills_description {
-        .list {
-            margin-top:0;
-            .item {
-                flex-direction:column;
-                flex-wrap: nowrap;
-                gap:0;
-            }
-            .item_tit {
-                margin-top:$spacing-4;
-            }            
-            .item_desc {
-                padding-left:0;
-            }
+    .career,
+    .stack {
+        .tit {
+            font-size: $font-size-md;
         }
-        .principle {
-            margin-top:$spacing-6;
-            padding:$spacing-4;
+    }
+
+    .timeline {
+        .phase {
+            flex-direction: column;
         }
+        .phase_bar {
+            flex: 0 0 auto;
+        }
+        .phase_desc {
+            padding: $spacing-3 0 $spacing-4 0;
+            font-size: $font-size-base;
+        }
+    }
+
+    .career_note {
+        font-size: $font-size-md;
     }
 }
