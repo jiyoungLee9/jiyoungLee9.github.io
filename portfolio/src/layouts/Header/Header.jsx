@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { label: 'Home',             path: '/' },
   { label: 'About Me',         path: '/about-me' },
   { label: 'Skills & Expertise', path: '/skills' },
+  { label: 'How I Work',       path: '/how-i-work' },
   { label: 'Works',            path: '/works' },
   { label: 'Philosophy',       path: '/philosophy' },
 ]
