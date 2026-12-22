@@ -152,6 +152,49 @@
     }
 }
 
+// 구역 제목 — 진행 중 / 대표 프로젝트 (2026-12-22 추가)
+.category {
+    display: block;
+    width: 100%;
+    margin-top: $spacing-12;
+    padding-top: $spacing-6;
+    border-top: $border-width dashed $color-border;
+    font-family: $font-family-en;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-base;
+    color: $color-gray-900;
+    span {
+        margin-left: $spacing-2;
+        font-family: $font-family-base;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-gray-500;
+    }
+    & + .work_box {
+        margin-top: $spacing-4;
+    }
+}
+
+// 진행 중 카드 — 테두리 강조 (2026-12-22 추가)
+.work_box.is_progress {
+    border: $border-width-md solid $color-red-900;
+    background-color: $color-white;
+}
+
+.badge_status {
+    display: inline-flex;
+    margin-left: $spacing-2;
+    padding: 0 $spacing-3;
+    border-radius: $border-radius-full;
+    background-color: $color-red-900;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    line-height: 2.4rem;
+    color: $color-white;
+    vertical-align: 0.4rem;
+}
+
 // 반응형 정의
 /* pc */ 
 @media (min-width:1025px) and (max-width:1439px) {     
@@ -193,5 +236,10 @@
 
     .link {
         font-size: $font-size-base;
-    }    
+    }
+
+    .category {
+        margin-top: $spacing-10;
+        font-size: $font-size-md;
+    }
 }

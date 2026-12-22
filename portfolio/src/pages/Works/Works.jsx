@@ -1,5 +1,6 @@
 // portfolio/src/pages/Works/Works.jsx
 import styles from './Works.module.scss'
+import { Link } from 'react-router-dom'
 import Title from '../../components/Title/Title'
 
 
@@ -12,6 +13,48 @@ const Works = () => {
           <p className={styles.tit_strong}>직접 참여한 프로젝트, 그 현장의 판단과 결과를 기록했습니다.</p>
       </div>
 
+      {/* 진행 중 — 개인 프로젝트 Design2Code (2026-12-22 신설) */}
+      <h3 className={styles.category}>In Progress <span>진행 중</span></h3>
+      <div className={`${styles.work_box} ${styles.is_progress}`}>
+        <h4 className={styles.work_title}>
+          AI 기반 디자인-코드 자동 변환 (Design to Code)
+          <span className={styles.badge_status}>진행 중</span>
+        </h4>
+        <dl className={styles.work_info}>
+          <dt className={styles.tit}>수행년도</dt>
+          <dd className={styles.value}>2026.12 - 진행 중</dd>
+          <dt className={styles.tit}>분류</dt>
+          <dd className={styles.value}>개인</dd>
+          <dt className={styles.tit}>역할</dt>
+          <dd className={styles.value}>1인 설계 · 구축</dd>
+          <dt className={styles.tit}>기술</dt>
+          <dd className={styles.value}>
+            <span className={styles.badge_stack}>React</span>
+            <span className={styles.badge_stack}>Vite</span>
+            <span className={styles.badge_stack}>SCSS</span>
+            <span className={styles.badge_stack}>Figma</span>
+            <span className={styles.badge_stack}>Design Token</span>
+            <span className={styles.badge_stack}>KWCAG 2.2</span>
+            <span className={styles.badge_stack}>Figma MCP</span>
+            <span className={styles.badge_stack}>Claude Code</span>
+            <span className={styles.badge_stack}>타 모델 교차검증</span>
+            <span className={styles.badge_stack}>Skill 설계</span>
+            <span className={styles.badge_stack}>Agent 설계</span>
+            <span className={styles.badge_stack}>UI 규칙 MD</span>
+          </dd>
+        </dl>
+        <h5 className={styles.work_message}>결과물보다 먼저, 디자인이 같은 품질의 코드가 되는 과정을 설계하고 있습니다.</h5>
+        <div className={styles.work_experience}>
+          <p>디자인 시스템이 갖춰진 Figma를 AI로 React 코드화하는 작업방식(Design2Code)을 Skill · 규칙 MD · Agent로 정립하는 개인 프로젝트입니다. <br />범용 ITSM 화면을 대상으로, 다음 프로젝트에서도 그대로 가져다 쓸 수 있는 base를 만드는 것이 목표입니다.</p>
+          <p>가장 먼저 고민한 것은 "코드 품질은 어디서 정해지는가"였고, 답은 입력이었습니다. <br />Figma의 변수 · 컴포넌트 variant · 이름을 코드와 대응하도록 먼저 정비했고, Figma MCP가 주는 참고 코드는 코드 규칙 MD로 프로젝트 기준에 맞게 바꾸도록 설계했습니다. <br />Figma가 바뀌었을 때 다시 생성하지 않고 바뀐 부분만 반영하는 규칙까지 세워, 첫 생성 이후의 유지보수를 작업방식 안에 넣었습니다.</p>
+          <p>검수는 웹표준 · 웹접근성(KWCAG 2.2) · 반응형 리뷰 Agent가 1차로 맡고, 필요하면 타 모델로 교차검증한 뒤 최종 판단은 직접 합니다. <br />작업 규칙 · Skill · Figma 정비를 갖추고, 이 설계대로 실행 환경 구성과 첫 컴포넌트 구현을 이어가고 있습니다. 승인까지 왕복 횟수 · 수정 원인 같은 지표는 측정한 값만 기록할 예정입니다.</p>
+          <p>
+            - <Link className={styles.link} to="/how-i-work">설계 상세 보기 (How I Work)</Link>
+          </p>
+        </div>
+      </div>
+
+      <h3 className={styles.category}>Selected Works <span>대표 프로젝트</span></h3>
       <div className={styles.work_box}>
         <h4 className={styles.work_title}>CJ 신규 ITSM 구축</h4>
         <dl className={styles.work_info}>
@@ -35,7 +78,7 @@ const Works = () => {
             <span className={styles.badge_stack}>Figma MCP</span>
             <span className={styles.badge_stack}>Design Token</span>
             <span className={styles.badge_stack}>Claude Code</span>
-            <span className={styles.badge_stack}>Codex</span>
+            <span className={styles.badge_stack}>타 모델 교차검증</span>
             <span className={styles.badge_stack}>Skill 설계</span>
             <span className={styles.badge_stack}>UI 규칙 MD</span>
           </dd>
@@ -107,7 +150,6 @@ const Works = () => {
             <span className={styles.badge_stack}>Design Token</span>
             <span className={styles.badge_stack}>AI 활용 학습</span>
             <span className={styles.badge_stack}>Skill 설계</span>
-            <span className={styles.badge_stack}>UI 규칙 MD</span>
           </dd>
         </dl>
         <h5 className={styles.work_message}>배우기로 했다면, 실제로 돌아가는 것을 만들어야 했습니다.</h5>
