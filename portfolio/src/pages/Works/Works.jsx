@@ -45,11 +45,12 @@ const Works = () => {
         </dl>
         <h5 className={styles.work_message}>결과물보다 먼저, 디자인이 같은 품질의 코드가 되는 과정을 설계하고 있습니다.</h5>
         <div className={styles.work_experience}>
-          <p>디자인 시스템이 갖춰진 Figma를 AI로 React 코드화하는 작업방식(Design2Code)을 Skill · 규칙 MD · Agent로 정립하는 개인 프로젝트입니다. <br />범용 ITSM 화면을 대상으로, 다음 프로젝트에서도 그대로 가져다 쓸 수 있는 base를 만드는 것이 목표입니다.</p>
+          <p>디자인 시스템이 갖춰진 Figma를 AI로 React 코드화하는 작업방식(Design2Code)을 Skill · 규칙 MD · Agent로 정립하는 개인 프로젝트입니다. <br />가상 은행 "데모은행"의 인터넷뱅킹 화면 3개(내 계좌 · 거래내역 · 상품 찾기)를 대상으로, 다음 프로젝트에서도 그대로 가져다 쓸 수 있는 base를 만드는 것이 목표입니다.</p>
           <p>가장 먼저 고민한 것은 "코드 품질은 어디서 정해지는가"였고, 답은 입력이었습니다. <br />Figma의 변수 · 컴포넌트 variant · 이름을 코드와 대응하도록 먼저 정비했고, Figma MCP가 주는 참고 코드는 코드 규칙 MD로 프로젝트 기준에 맞게 바꾸도록 설계했습니다. <br />Figma가 바뀌었을 때 다시 생성하지 않고 바뀐 부분만 반영하는 규칙까지 세워, 첫 생성 이후의 유지보수를 작업방식 안에 넣었습니다.</p>
-          <p>검수는 웹표준 · 웹접근성(KWCAG 2.2) · 반응형 리뷰 Agent가 1차로 맡고, 필요하면 타 모델로 교차검증한 뒤 최종 판단은 직접 합니다. <br />작업 규칙 · Skill · Figma 정비를 갖추고, 이 설계대로 실행 환경 구성과 첫 컴포넌트 구현을 이어가고 있습니다. 승인까지 왕복 횟수 · 수정 원인 같은 지표는 측정한 값만 기록할 예정입니다.</p>
+          <p>검수는 웹표준 · 웹접근성(KWCAG 2.2) · 반응형 리뷰 Agent가 1차로 맡고, 필요하면 타 모델로 교차검증한 뒤 최종 판단은 직접 합니다. <br />작업 규칙 · Skill · 리뷰 Agent와 공통 컴포넌트를 갖추고, 이 설계대로 업무 화면 구현을 이어가고 있습니다. 승인까지 왕복 횟수 · 수정 원인 같은 지표는 측정한 값만 기록할 예정입니다.</p>
           <p>
-            - <Link className={styles.link} to="/how-i-work">설계 상세 보기 (How I Work)</Link>
+            - <Link className={styles.link} to="/how-i-work">설계 상세 보기 (How I Work)</Link><br />
+            - <a className={styles.link} href="https://github.com/jiyoungLee9/react_DesignToCode" target='_blank' title="새창">GitHub 저장소 바로가기 (진행 중)</a>
           </p>
         </div>
       </div>
