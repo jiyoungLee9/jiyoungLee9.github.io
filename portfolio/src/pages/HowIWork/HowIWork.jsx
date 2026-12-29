@@ -61,7 +61,7 @@ const SETUP_COLS = [
   ] },
 ]
 
-// 5. Design2Code — 단계별 흐름 (react_base 작업환경 전환 로드맵 11절 기준)
+// 5. Design2Code — 단계별 흐름 (공개 저장소 react_DesignToCode 기준)
 const PIPELINE = [
   { no: '01', en: 'Extract', kr: '추출', desc: 'Figma MCP로 디자인을 읽습니다. 추출 품질은 Figma 준비(변수 · variant · 이름)로 확보' },
   { no: '02', en: 'Generate', kr: '생성', key: true, desc: 'MCP 결과는 참고 코드. 코드 규칙 MD로 프로젝트 기준의 코드로 변환' },
@@ -89,11 +89,13 @@ const DONE = [
   '작업 규칙 · 기준 문서와 AI 권한 설정(git 쓰기 금지)',
   '반복 업무 Skill(업무 시작 · 종료, 결정 기록)',
   'Figma 디자인 규칙 Skill과 디자인 시스템 정비(변수 · 텍스트 스타일 · 컴포넌트화)',
+  '실행 · 검증 환경, 검사 기준 공용 MD, 코드 규칙 MD',
+  '리뷰 Agent 3종(웹표준 · 웹접근성 · 반응형)과 공통 컴포넌트',
 ]
 const NEXT = [
-  '실행 · 검증 환경, 검사 기준 공용 MD, 코드 규칙 MD',
-  '첫 컴포넌트 생성과 리뷰 Agent 3종 도입',
-  '대표 화면 구현, Figma 변경 반영 검증',
+  '업무 화면 3개 구현(내 계좌 · 거래내역 · 상품 찾기)',
+  '전체 화면 리뷰와 타 모델 교차검증',
+  'Figma 변경 반영 검증',
   'Skill · Agent를 다음 프로젝트용으로 이관',
 ]
 const MEASURES = [
