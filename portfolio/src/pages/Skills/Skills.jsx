@@ -2,7 +2,7 @@
 import styles from './Skills.module.scss'
 import Title from '../../components/Title/Title'
 
-// Career Flow — PDF 4p 기준 (2026-12-22 About Me에서 이동). 2026 칸에 Design2Code 작업방식 설계(진행 중) 추가
+// Career Flow — PDF 4p 기준 (2026-12-22 About Me에서 이동). 2026 칸에 Design2Code 작업방식 설계 · 구현 추가
 const CAREER_FLOW = [
   { year: '2002 — 2013', phase: 'Web UI Design',     phaseKr: '웹에이전시 · SI',
     title: '디자인 팀장으로 시작한 UI 실무', desc: '언론사 웹사이트 구축·운영, 지자체·공공기관 홈페이지, 국민건강보험공단·삼성카드 등 웹 UI 디자인과 퍼블리싱',
@@ -17,7 +17,7 @@ const CAREER_FLOW = [
     title: '환경에 맞춘 구조 설계', desc: '수자원공사 WebSquare, CJ 원오더 하이브리드앱, 공정위 TOAST UI, 현대캐피탈 디자인시스템 전환 PL',
     stack: 'WebSquare · WebView · Grid · Vue · Figma · WA/MA' },
   { year: '2026 —',      phase: 'AI × Modern',       phaseKr: 'UX 엔지니어',
-    title: 'AI로 넓히고, 직접 검수', desc: 'React UI Component, 마이워터(KRDS), CJ 신규 ITSM, Design2Code 작업방식 설계(진행 중)',
+    title: 'AI로 넓히고, 직접 검수', desc: 'React UI Component, 마이워터(KRDS), CJ 신규 ITSM, Design2Code 작업방식 설계 · 구현',
     stack: 'React · TS · Tailwind · Storybook · Claude Code · Figma MCP' },
 ]
 
