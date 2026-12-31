@@ -473,7 +473,7 @@
     color: $color-gray-900;
 }
 
-// Pipeline — 6단계 흐름 (화살표는 장식)
+// Pipeline — 5단계 흐름 (화살표는 장식)
 .pipe {
     display: grid;
     grid-template-columns: repeat(3, 1fr);   // 3칸 × 2줄 (6칸은 글자가 너무 작아짐)
@@ -599,7 +599,7 @@
     }
 }
 
-// Progress — 갖춘 것 / 이어서 할 것 / 기록할 것
+// Result — 완료한 것 / 측정한 결과 / 남겨 둔 것
 .progress {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -643,11 +643,26 @@
             background-color: $color-primary;
         }
     }
-    .progress_note {
-        margin-top: $spacing-3;
-        font-family: $font-family-base;
+}
+
+// 결과물 링크 (화면 · UI 가이드 · GitHub · Figma)
+.d2c_links {
+    margin-top: $spacing-4;
+    font-family: $font-family-base;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+
+    .link {
+        display: inline-block;
+        font-weight: $font-weight-bold;
+        color: $color-red-900;
+        text-decoration: underline;
+    }
+    .link_url {
+        margin-left: $spacing-2;
         font-size: $font-size-xs;
-        color: $color-gray-500;
+        color: $color-gray-700;
+        overflow-wrap: anywhere;   // 긴 주소(Figma)는 줄바꿈
     }
 }
 
@@ -710,6 +725,9 @@
 @media (max-width:767px) {
     .main_how_i_work {
         padding-right: 0;
+    }
+    .d2c_links .link_url {
+        display: none;
     }
     .page_main_title {
         margin-top: $spacing-8;

@@ -13,16 +13,15 @@ const Works = () => {
           <p className={styles.tit_strong}>직접 참여한 프로젝트, 그 현장의 판단과 결과를 기록했습니다.</p>
       </div>
 
-      {/* 진행 중 — 개인 프로젝트 Design2Code (2026-12-22 신설) */}
-      <h3 className={styles.category}>In Progress <span>진행 중</span></h3>
+      {/* 개인 프로젝트 Design2Code (2026-12-22 신설, 2026-12-31 완료) */}
+      <h3 className={styles.category}>Personal Project <span>개인 프로젝트</span></h3>
       <div className={`${styles.work_box} ${styles.is_progress}`}>
         <h4 className={styles.work_title}>
           AI 기반 디자인-코드 자동 변환 (Design to Code)
-          <span className={styles.badge_status}>진행 중</span>
         </h4>
         <dl className={styles.work_info}>
           <dt className={styles.tit}>수행년도</dt>
-          <dd className={styles.value}>2026.12 - 진행 중</dd>
+          <dd className={styles.value}>2026.12</dd>
           <dt className={styles.tit}>분류</dt>
           <dd className={styles.value}>개인</dd>
           <dt className={styles.tit}>역할</dt>
@@ -34,23 +33,25 @@ const Works = () => {
             <span className={styles.badge_stack}>SCSS</span>
             <span className={styles.badge_stack}>Figma</span>
             <span className={styles.badge_stack}>Design Token</span>
-            <span className={styles.badge_stack}>KWCAG 2.2</span>
+            <span className={styles.badge_stack}>KWCAG 2.2 자체 점검</span>
             <span className={styles.badge_stack}>Figma MCP</span>
             <span className={styles.badge_stack}>Claude Code</span>
-            <span className={styles.badge_stack}>타 모델 교차검증</span>
             <span className={styles.badge_stack}>Skill 설계</span>
             <span className={styles.badge_stack}>Agent 설계</span>
             <span className={styles.badge_stack}>UI 규칙 MD</span>
           </dd>
         </dl>
-        <h5 className={styles.work_message}>결과물보다 먼저, 디자인이 같은 품질의 코드가 되는 과정을 설계하고 있습니다.</h5>
+        <h5 className={styles.work_message}>결과물보다 먼저, 디자인이 같은 품질의 코드가 되는 과정을 설계하고, 업무 화면 5개로 확인했습니다.</h5>
         <div className={styles.work_experience}>
-          <p>디자인 시스템이 갖춰진 Figma를 AI로 React 코드화하는 작업방식(Design2Code)을 Skill · 규칙 MD · Agent로 정립하는 개인 프로젝트입니다. <br />가상 은행 "데모은행"의 인터넷뱅킹 화면 3개(내 계좌 · 거래내역 · 상품 찾기)를 대상으로, 다음 프로젝트에서도 그대로 가져다 쓸 수 있는 base를 만드는 것이 목표입니다.</p>
-          <p>가장 먼저 고민한 것은 "코드 품질은 어디서 정해지는가"였고, 답은 입력이었습니다. <br />Figma의 변수 · 컴포넌트 variant · 이름을 코드와 대응하도록 먼저 정비했고, Figma MCP가 주는 참고 코드는 코드 규칙 MD로 프로젝트 기준에 맞게 바꾸도록 설계했습니다. <br />Figma가 바뀌었을 때 다시 생성하지 않고 바뀐 부분만 반영하는 규칙까지 세워, 첫 생성 이후의 유지보수를 작업방식 안에 넣었습니다.</p>
-          <p>검수는 웹표준 · 웹접근성(KWCAG 2.2) · 반응형 리뷰 Agent가 1차로 맡고, 필요하면 타 모델로 교차검증한 뒤 최종 판단은 직접 합니다. <br />작업 규칙 · Skill · 리뷰 Agent와 공통 컴포넌트를 갖추고, 이 설계대로 업무 화면 구현을 이어가고 있습니다. 승인까지 왕복 횟수 · 수정 원인 같은 지표는 측정한 값만 기록할 예정입니다.</p>
+          <p>디자인 시스템이 갖춰진 Figma를 AI로 React 코드화하는 작업방식(Design2Code)을 Skill · 규칙 MD · Agent로 정립한 개인 프로젝트입니다. <br />가상 은행 "데모은행"의 업무 화면 5개(내 계좌 · 거래내역 · 상품 찾기 · 이체 · 고객지원)와 통합검색을 이 방식으로 구현했습니다.</p>
+          <p>가장 먼저 고민한 것은 "코드 품질은 어디서 정해지는가"였고, 답은 입력이었습니다. <br />Figma의 변수 · 컴포넌트 variant · 이름을 코드와 대응하도록 먼저 정비했고, Figma MCP가 주는 참고 코드는 코드 규칙 MD로 프로젝트 기준에 맞게 바꾸도록 설계했습니다. <br />Figma가 바뀌면 다시 생성하지 않고 바뀐 부분만 반영하도록 규칙을 세웠고, 실제로 Figma 색 변수 1개 변경을 코드 파일 1개, 한 줄 수정으로 반영했습니다.</p>
+          <p>검수는 웹표준 · 웹접근성 · 반응형 리뷰 Agent가 1차로 맡고, 최종 판단은 직접 했습니다. 접근성은 KWCAG 2.2 기준으로 자체 점검했습니다. <br />자동 테스트 474건을 통과했고(Chromium 기준), 화면 · 컴포넌트 리뷰 16회에서 치명 0건, 중요 5건이 나와 4건은 수정하고 1건은 예외로 결정했습니다.</p>
           <p>
             - <Link className={styles.link} to="/how-i-work">설계 상세 보기 (How I Work)</Link><br />
-            - <a className={styles.link} href="https://github.com/jiyoungLee9/react_DesignToCode" target='_blank' title="새창">GitHub 저장소 바로가기 (진행 중)</a>
+            - <a className={styles.link} href="https://jylee9-demobank-d2c.netlify.app/" target='_blank' title="새창">데모은행 화면 바로가기</a><br />
+            - <a className={styles.link} href="https://jylee9-demobank-d2c.netlify.app/guide" target='_blank' title="새창">UI 가이드 바로가기</a><br />
+            - <a className={styles.link} href="https://github.com/jiyoungLee9/react_DesignToCode" target='_blank' title="새창">GitHub 저장소 바로가기</a><br />
+            - <a className={styles.link} href="https://www.figma.com/design/7p2vidoeEYnWVp7t9ZNubU/DEMO-design-public-?node-id=0-1" target='_blank' title="새창">Figma 디자인 바로가기 (보기 전용)</a>
           </p>
         </div>
       </div>
@@ -159,8 +160,7 @@ const Works = () => {
           <p>Gemini로 로드맵을 짜고, Claude를 메인으로 코드 작성과 학습을 병행했습니다. <br />스타일은 Tailwind 같은 유틸리티 라이브러리 대신 SCSS Modules로 직접 선언하며 브라우저 렌더링을 눈으로 확인하는 방식을 택했습니다. 레거시(JSP/jQuery)와 비교하며 컴포넌트의 역할과 범위, 프론트엔드 개발자와의 소통 방식을 이해하는 데 집중했고, View 역할에 충실한 Props 설계와 Storybook을 통한 명세 문서화까지 완성했습니다. <br />Design Token 연동, useState·useEffect·createPortal 등 필요한 Hook 활용, Grid 기반 페이지 예시까지 포함해 실무에서 쓸 수 있는 수준을 목표로 삼았습니다.</p>
           <p>책이나 강의가 아닌 AI와 함께 계획하고 실행하는 방식은 생각보다 효과적이었습니다. <br />막히는 지점마다 맥락을 이해한 답변을 받을 수 있었고, 레거시에서 Modern으로 전환되는 프로젝트에서 UIUX 담당자가 어떤 지점을 준비해야 하는지를 직접 체감하며 그릴 수 있었습니다.</p>
           <p>
-            - <a className={styles.link} href="https://jylee9-react-uicomponent.netlify.app/?path=/docs/design-system-colors--docs" target='_blank' title="새창">Component Storybook  바로가기</a><br />
-            - <a className={styles.link} href="https://jiyounglee9.github.io/react_learning_log/" target='_blank' title="새창">학습기록일지 바로가기</a>
+            - <a className={styles.link} href="https://jylee9-react-uicomponent.netlify.app/?path=/docs/design-system-colors--docs" target='_blank' title="새창">Component Storybook  바로가기</a>
           </p>
         </div>
       </div>      
